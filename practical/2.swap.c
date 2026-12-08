@@ -1,7 +1,9 @@
 #include <stdio.h>
+//swapping using addition and subtraction
 int main()
 {
-    int a,b,c;
+    //taking the two values
+    int a,b;
     printf("Enter the first variable to be stored in \"a\" variable\n");
     scanf("%d",&a);
     printf("Enter the second variable to be stored in \"b\" variable\n");
@@ -10,6 +12,7 @@ int main()
     a=a+b;
     b=a-b;
     a=a-b;
+    //printing the swapped values
     printf("The new value of \"a\" is %d\n",a);
     printf("The new value of \"b\" is %d\n",b);
     return 0;

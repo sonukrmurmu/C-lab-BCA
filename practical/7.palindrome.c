@@ -1,18 +1,21 @@
 #include <stdio.h>
 int main()
 {
+    //taking the number
     int p;
     printf("Enter a number to check for palindrome\n");
     scanf("%d",&p);
-    int org = p;
+    int org = p; //saving the original number to compare later
     int pr=0;
-    for(int i=1;p>0;i++)
+    //taking the last digit one by one and making the reverse number
+    while(p != 0)
     {
         int div = p%10;
         pr = (pr*10)+div;
         p = p/10;
     }
-    if(pr == org)
+    //negative number is not a palindrome because of the minus sign
+    if(pr == org && org >= 0)
     {
         printf("%d it is a palindrome\n",org);
     }else
@@ -21,5 +24,4 @@ int main()
     }
     printf("The reverse number is %d\n",pr);
     return 0;
-    
 }

@@ -1,49 +1,43 @@
 #include <stdio.h>
-int simple(int p, int r, int t)
+//simple interest = (p*r*t)/100
+float simple(float p, float r, int t)
 {
-    int simple = ((p*r*t)/100);
-    printf("The simple interest is %d",simple);
-    return 0;
+    return (p*r*t)/100;
 }
-float compound(int p, int r , int t)
+//compound interest = final amount - principal
+float compound(float p, float r, int t)
 {
-    float pp = p, rr = r , tt = t;
-    float amount = pp;
-    if(t != 0)
+    float amount = p;
+    //adding the interest on the new amount every year
+    for(int i=1;i<=t;i++)
     {
-    float ci = (1.0+rr/100.0);
-    float oldci = ci;
-    for(int i=2;i<=t;i++)
-    {
-        ci=ci*oldci;
+        amount = amount*(1.0+r/100.0);
     }
-    amount = (pp*ci);
-    }
-    float cci = amount - pp;
-    return cci;
+    return amount - p;
 }
 
 int main()
 {
-    int p,r,t,choice;
-    float compound1;
+    //taking principal, rate and time
+    float p,r;
+    int t,choice;
     printf("Enter the Principal\n");
-    scanf(" %d",&p);
+    scanf(" %f",&p);
     printf("Enter the Rate\n");
-    scanf(" %d",&r);
-    printf("Enter the time\n");
+    scanf(" %f",&r);
+    printf("Enter the time in years\n");
     scanf(" %d",&t);
+    //asking which interest to calculate
     printf("Enter 1 for simple interest\nEnter 2 for compound interest\n");
-    repeat_choice:
+    repeat_choice: //we come back here if the choice is wrong
     scanf(" %d",&choice);
     switch(choice)
     {
         case(1):
-        simple(p,r,t);
+        printf("The simple interest is %.4f\n",simple(p,r,t));
         break;
         case(2):
-        compound1 = compound(p,r,t);
-        printf("The compound interest is %4f\n",compound1);
+        printf("The compound interest is %.4f\n",compound(p,r,t));
         break;
         default:
         printf("Enter the proper option\n");
